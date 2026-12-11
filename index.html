@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tobechukwu Umunna — MSc Business Analytics Student</title>
+<meta name="description" content="Turning data into useful insights for decision-making, across operations, product and marketing.">
+
+<!-- Apply saved theme before first paint -->
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.add('light');
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Tobechukwu Umunna — MSc Business Analytics Student">
+<meta property="og:description" content="Turning data into useful insights for decision-making, across operations, product and marketing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://x25100858-tobeumunna.github.io/ai-badge/">
+<meta property="og:image" content="https://x25100858-tobeumunna.github.io/ai-badge/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tobechukwu Umunna — MSc Business Analytics Student">
+<meta name="twitter:description" content="Turning data into useful insights for decision-making, across operations, product and marketing.">
+<meta name="twitter:url" content="https://x25100858-tobeumunna.github.io/ai-badge/">
+<meta name="twitter:image" content="https://x25100858-tobeumunna.github.io/ai-badge/og-image.png">
+
+<!-- Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #020a18;
+    --bg-grad: linear-gradient(170deg, #020a18 0%, #041028 40%, #06142e 70%, #020a18 100%);
+    --surface: rgba(8,24,56,0.85);
+    --border: rgba(0,170,255,0.12);
+    --border-glow: rgba(0,170,255,0.3);
+    --text: #d0e0f0;
+    --text-bright: #e8f0ff;
+    --text-dim: #6888aa;
+    --neon: #00aaff;
+    --cyan: #00e5ff;
+    --green: #00ff88;
+    --amber: #ffaa00;
+    --red: #ff4466;
+    --purple: #aa66ff;
+    --header-bg: rgba(2,10,24,0.65);
+    --grid-line: rgba(0,170,255,0.03);
+    --orb-opacity: 0.08;
+    --btn-text: #020a18;
+  }
+
+  html.light {
+    --bg: #f4f7fc;
+    --bg-grad: linear-gradient(170deg, #f7f9fd 0%, #eef3fb 40%, #e8eff9 70%, #f4f7fc 100%);
+    --surface: rgba(255,255,255,0.9);
+    --border: rgba(0,90,170,0.14);
+    --border-glow: rgba(0,110,200,0.35);
+    --text: #1f2d40;
+    --text-bright: #0a1628;
+    --text-dim: #5a6e88;
+    --neon: #0077cc;
+    --cyan: #0096b8;
+    --green: #00995a;
+    --amber: #b86e00;
+    --red: #d6284a;
+    --purple: #7a3fd1;
+    --header-bg: rgba(247,249,253,0.75);
+    --grid-line: rgba(0,90,170,0.05);
+    --orb-opacity: 0.12;
+    --btn-text: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    transition: color .3s ease, background-color .3s ease;
+  }
+
+  a { color: var(--neon); text-decoration: none; transition: color .2s ease, text-shadow .2s ease; }
+  a:hover { color: var(--cyan); text-shadow: 0 0 12px var(--border-glow); }
+
+  /* ---------- Background depth ---------- */
+  .bg-grad {
+    position: fixed; inset: 0; z-index: -3;
+    background: var(--bg-grad);
+  }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: -2;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .orbs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: var(--orb-opacity);
+  }
+  /* Orbs sit outside the 880px column */
+  .orb-1 {
+    width: 420px; height: 420px; background: var(--neon);
+    top: 8%; right: calc(50% + 460px);
+    animation: orbit1 28s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 380px; height: 380px; background: var(--purple);
+    top: 45%; left: calc(50% + 460px);
+    animation: orbit2 34s ease-in-out infinite;
+  }
+  .orb-3 {
+    width: 320px; height: 320px; background: var(--cyan);
+    bottom: 2%; right: calc(50% + 480px);
+    animation: orbit3 40s ease-in-out infinite;
+  }
+  @keyframes orbit1 {
+    0%,100% { transform: translate(0,0); }
+    33% { transform: translate(-40px, 60px); }
+    66% { transform: translate(30px, 120px); }
+  }
+  @keyframes orbit2 {
+    0%,100% { transform: translate(0,0); }
+    33% { transform: translate(50px, -70px); }
+    66% { transform: translate(-20px, -140px); }
+  }
+  @keyframes orbit3 {
+    0%,100% { transform: translate(0,0); }
+    50% { transform: translate(-60px, -80px); }
+  }
+  @media (max-width: 1100px) { .orbs { display: none; } }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 880px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-weight: 700; color: var(--text-bright); letter-spacing: -0.01em; }
+  .header-actions { display: flex; gap: 8px; }
+  .icon-btn {
+    width: 38px; height: 38px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .icon-btn:hover { border-color: var(--border-glow); color: var(--cyan); box-shadow: 0 0 14px var(--border-glow); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .icon-sun { display: none; }
+  html.light .icon-sun { display: block; }
+  html.light .icon-moon { display: none; }
+
+  /* ---------- Content ---------- */
+  main, footer { position: relative; z-index: 1; }
+  .container { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 96px 0 64px; }
+  .hero-name {
+    font-size: clamp(2.6rem, 7vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--text-bright);
+    margin: 0 0 14px;
+  }
+  .hero-role {
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--neon);
+    margin: 0 0 28px;
+  }
+  .hero-line {
+    font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-bright);
+    margin: 0 0 36px;
+    max-width: 720px;
+  }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 26px;
+    border-radius: 12px;
+    background: var(--neon);
+    color: var(--btn-text);
+    font-weight: 700;
+    box-shadow: 0 0 24px var(--border-glow);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .cta:hover { color: var(--btn-text); background: var(--cyan); transform: translateY(-2px); box-shadow: 0 0 34px var(--border-glow); text-shadow: none; }
+  .cta svg { width: 18px; height: 18px; }
+  .hero-meta { margin-top: 22px; font-size: 0.92rem; color: var(--text-dim); }
+  .hero-links { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; font-weight: 500; }
+
+  /* ---------- Sections ---------- */
+  .sections { display: flex; flex-direction: column; gap: 16px; padding-bottom: 80px; }
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .section:hover { border-color: var(--border-glow); }
+  .section-btn {
+    width: 100%;
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 22px;
+    background: none; border: none; cursor: pointer;
+    color: var(--text-bright);
+    font: inherit; text-align: left;
+  }
+  .num {
+    flex-shrink: 0;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--neon);
+    color: var(--neon);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; font-weight: 700;
+    box-shadow: 0 0 10px var(--border);
+  }
+  .section-title { flex: 1; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+  .toggle-icon { position: relative; width: 16px; height: 16px; flex-shrink: 0; }
+  .toggle-icon::before, .toggle-icon::after {
+    content: ""; position: absolute; left: 0; top: 50%;
+    width: 16px; height: 2px; margin-top: -1px;
+    background: var(--text-dim); border-radius: 2px;
+    transition: transform .3s ease, background .2s ease;
+  }
+  .toggle-icon::after { transform: rotate(90deg); }
+  .section.open .toggle-icon::after { transform: rotate(0deg); }
+  .section-btn:hover .toggle-icon::before, .section-btn:hover .toggle-icon::after { background: var(--cyan); }
+
+  .section-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .35s ease;
+  }
+  .section.open .section-body { grid-template-rows: 1fr; }
+  .section-inner { overflow: hidden; }
+  .section-content { padding: 0 22px 22px 72px; }
+  @media (max-width: 600px) { .section-content { padding: 0 20px 20px; } }
+
+  .section-content p { margin: 0 0 12px; }
+  .section-content p:last-child { margin-bottom: 0; }
+  .section-content ul { margin: 0; padding-left: 18px; }
+  .section-content li { margin-bottom: 8px; }
+  .section-content li::marker { color: var(--neon); }
+
+  .role { margin-bottom: 22px; }
+  .role:last-child { margin-bottom: 0; }
+  .role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
+  .role-title { font-weight: 600; color: var(--text-bright); }
+  .role-org { color: var(--neon); font-weight: 500; }
+  .role-date { font-size: 0.88rem; color: var(--text-dim); }
+
+  .stat { color: var(--green); font-weight: 600; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 16px; }
+  .chip {
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: transparent;
+  }
+  .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); font-weight: 600; margin: 0 0 4px; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 40px;
+    font-size: 0.88rem;
+    color: var(--text-dim);
+  }
+  footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb { animation: none; }
+    .section-body, .cta, .toggle-icon::before, .toggle-icon::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grad" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <span class="brand">Tobechukwu Umunna</span>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" title="Toggle light / dark mode" aria-label="Toggle light / dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="icon-btn" id="collapseToggle" title="Collapse all sections" aria-label="Collapse all sections">
+        <svg id="collapseIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 20 12 15 17 20"/><polyline points="7 4 12 9 17 4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <section class="hero">
+      <h1 class="hero-name">Tobechukwu Umunna</h1>
+      <p class="hero-role">MSc Business Analytics Student, National College of Ireland</p>
+      <p class="hero-line">Turning data into useful insights for decision-making, across operations, product and marketing.</p>
+      <a class="cta" href="mailto:umunna.tobe@gmail.com">
+        Hire me
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <p class="hero-meta">Dublin, Ireland · <a href="mailto:umunna.tobe@gmail.com">umunna.tobe@gmail.com</a></p>
+      <div class="hero-links">
+        <a href="https://www.linkedin.com/in/tobeumunna/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://tobeumunna.github.io/" target="_blank" rel="noopener">Portfolio</a>
+        <a href="https://github.com/tobeumunna" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+    <div class="sections">
+
+      <!-- 1. About -->
+      <div class="section open">
+        <button class="section-btn" aria-expanded="true">
+          <span class="num">1</span>
+          <span class="section-title">About</span>
+          <span class="toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="section-body"><div class="section-inner"><div class="section-content">
+          <p>I'm an MSc Business Analytics student at the National College of Ireland, with a background in Chemical Engineering and professional experience across business operations, product management and marketing analytics.</p>
+          <p>I use SQL, Excel, Tableau and Metabase to build dashboards, analyse operational performance, track KPIs and identify inefficiencies in business processes, with a focus on turning data into useful insights for decision-making.</p>
+          <p>I've worked with cross-functional teams across product, engineering, marketing and operations, translating stakeholder needs into practical solutions and communicating findings to both technical and non-technical colleagues.</p>
+          <p>Irish passport holder with unrestricted right to work in Ireland.</p>
+        </div></div></div>
+      </div>
+
+      <!-- 2. Experience -->
+      <div class="section open">
+        <button class="section-btn" aria-expanded="true">
+          <span class="num">2</span>
+          <span class="section-title">Experience</span>
+          <span class="toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="section-body"><div class="section-inner"><div class="section-content">
+
+          <div class="role">
+            <div class="role-head">
+              <span><span class="role-title">Operations Customer Expert I</span> · <span class="role-org">Teleperformance</span></span>
+              <span class="role-date">April 2026 – Present</span>
+            </div>
+            <ul>
+              <li>Achieved a <span class="stat">98% Quality average</span>, a <span class="stat">93.97% Initial Response Time</span> score and a <span class="stat">72.73% Customer Satisfaction Score</span>.</li>
+              <li>Improved the All-Cases team tracker in Excel to monitor Initial Response Time and Average Handling Time, producing daily and weekly KPI summary reports and dashboards.</li>
+              <li>Identified operational gaps in the Agent Platform Tool and documented recommendations for senior operational stakeholders to reduce Average Handling Time.</li>
+            </ul>
+          </div>
+
+          <div class="role">
+            <div class="role-head">
+              <span><span class="role-title">Search Engine Marketing Analyst</span> · <span class="role-org">Shipbubble</span></span>
+              <span class="role-date">July 2025 – October 2025</span>
+            </div>
+            <ul>
+              <li>Analysed performance data from Google Ads and Meta Ads Manager and translated findings into clear insights and recommendations, such as A/B testing aligned with business objectives.</li>
+            </ul>
+          </div>
+
+          <div class="role">
+            <div class="role-head">
+              <span><span class="role-title">Associate Product Manager</span> · <span class="role-org">Shipbubble</span></span>
+              <span class="role-date">October 2024 – July 2025</span>
+            </div>
+            <ul>
+              <li>Contributed to product initiatives that drove a <span class="stat">36.35% boost in monthly order count</span>, through process analysis and data-backed recommendations.</li>
+              <li>Designed Metabase dashboards to track North Star metrics for a platform serving more than 6,000 brands and over 40 logistics partners.</li>
+              <li>Set and tracked KPIs such as customer fall-off rate and monthly sign-ups across product, marketing, sales and customer support teams.</li>
+            </ul>
+          </div>
+
+        </div></div></div>
+      </div>
+
+      <!-- 3. Projects -->
+      <div class="section open">
+        <button class="section-btn" aria-expanded="true">
+          <span class="num">3</span>
+          <span class="section-title">Projects</span>
+          <span class="toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="section-body"><div class="section-inner"><div class="section-content">
+          <div class="role">
+            <div class="role-head">
+              <span class="role-title">Hotel Booking Analytics</span>
+            </div>
+            <p>I analysed <span class="stat">79,330 bookings</span> from Kaggle's Hotel Booking Demand dataset, focusing on a Lisbon City Hotel and using OpenAI Codex CLI to evaluate booking channels and cancellation patterns.</p>
+            <ul>
+              <li>Online agents contributed <span class="stat">60.9%</span> of retained-stay value (proxy).</li>
+              <li>Non-refundable bookings had a <span class="stat">99.81%</span> cancellation rate.</li>
+              <li>Presented findings and data-backed recommendations in a five-slide executive presentation.</li>
+            </ul>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- 4. Skills & certifications -->
+      <div class="section open">
+        <button class="section-btn" aria-expanded="true">
+          <span class="num">4</span>
+          <span class="section-title">Skills &amp; certifications</span>
+          <span class="toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="section-body"><div class="section-inner"><div class="section-content">
+          <p class="label">Data &amp; BI</p>
+          <div class="chips">
+            <span class="chip">SQL</span><span class="chip">Excel</span><span class="chip">Tableau</span><span class="chip">Metabase</span><span class="chip">Python</span><span class="chip">Statistical Analysis</span><span class="chip">Data Visualisation</span>
+          </div>
+          <p class="label">Business analysis</p>
+          <div class="chips">
+            <span class="chip">Requirements Gathering</span><span class="chip">Business Process Analysis</span><span class="chip">KPI Monitoring</span><span class="chip">Cost-Benefit Analysis</span><span class="chip">Performance Reporting</span>
+          </div>
+          <p class="label">Marketing &amp; product analytics</p>
+          <div class="chips">
+            <span class="chip">Google Ads</span><span class="chip">Meta Ads Manager</span><span class="chip">A/B Testing</span><span class="chip">Conversion Tracking</span><span class="chip">ROI Analysis</span>
+          </div>
+          <p class="label">Certifications</p>
+          <ul>
+            <li>Google Data Analytics Professional Certificate</li>
+            <li>Excel with Copilot: AI-Driven Data Analysis</li>
+            <li>Excel Skills for Business: Intermediate</li>
+            <li>Foundations of Project Management</li>
+            <li>AWS Cloud Technical Essentials</li>
+            <li>Health Information Technology Fundamentals</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <!-- 5. Beyond the data -->
+      <div class="section open">
+        <button class="section-btn" aria-expanded="true">
+          <span class="num">5</span>
+          <span class="section-title">Beyond the data</span>
+          <span class="toggle-icon" aria-hidden="true"></span>
+        </button>
+        <div class="section-body"><div class="section-inner"><div class="section-content">
+          <ul>
+            <li>Music producer with over 35 songs released with multiple artists across streaming platforms, including music for the Abiola Olusola x Shekudo runway show at Lagos Fashion Week 2025.</li>
+            <li>Regular tennis player since secondary school, and an active basketball player within my church community (Joseph Palace Dublin).</li>
+            <li>Curious about technology, having independently explored AWS Cloud Computing, DevOps and Health Informatics.</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> Tobechukwu Umunna</span>
+    <span>Built with the AI Badge</span>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme toggle
+  var root = document.documentElement;
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    var isLight = root.classList.toggle('light');
+    try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch (e) {}
+  });
+
+  // Sections
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+  var collapseBtn = document.getElementById('collapseToggle');
+  var collapseIcon = document.getElementById('collapseIcon');
+  var ICON_COLLAPSE = '<polyline points="7 20 12 15 17 20"/><polyline points="7 4 12 9 17 4"/>';
+  var ICON_EXPAND = '<polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/>';
+
+  function setOpen(section, open) {
+    section.classList.toggle('open', open);
+    section.querySelector('.section-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function updateCollapseBtn() {
+    var anyOpen = sections.some(function (s) { return s.classList.contains('open'); });
+    collapseIcon.innerHTML = anyOpen ? ICON_COLLAPSE : ICON_EXPAND;
+    var label = anyOpen ? 'Collapse all sections' : 'Expand all sections';
+    collapseBtn.title = label;
+    collapseBtn.setAttribute('aria-label', label);
+  }
+
+  sections.forEach(function (section) {
+    section.querySelector('.section-btn').addEventListener('click', function () {
+      setOpen(section, !section.classList.contains('open'));
+      updateCollapseBtn();
+    });
+  });
+
+  collapseBtn.addEventListener('click', function () {
+    var anyOpen = sections.some(function (s) { return s.classList.contains('open'); });
+    sections.forEach(function (s) { setOpen(s, !anyOpen); });
+    updateCollapseBtn();
+  });
+
+  updateCollapseBtn();
+</script>
+</body>
+</html>
